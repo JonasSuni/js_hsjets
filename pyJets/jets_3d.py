@@ -5820,7 +5820,7 @@ def fig4():
     trace_every = 200
     deterministic = True
     trace_tot = 32
-    al_step = 1
+    al_step = 5
 
     vmax = 2000
 
