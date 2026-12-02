@@ -5883,6 +5883,9 @@ def fig4():
     latent_trace = mixture_detailed.component_lottery(
         varr_detailed, deterministic=deterministic
     )[::trace_every]
+    latent_plot = mixture_detailed.component_lottery(
+        varr_detailed, deterministic=deterministic
+    )[::plot_every]
 
     trace_data = np.zeros((latent_trace.size, numin_detailed, 3), dtype=float)
 
@@ -5953,7 +5956,7 @@ def fig4():
     ax_list[0].plot(mp_x_of_y_fit, y_arr, color="k", zorder=5)
 
     for idx in range(gmm):
-        mask = latent_trace == idx
+        mask = latent_plot == idx
         trace_mask = latent_trace == idx
         trace_num = np.sum(trace_mask.astype(int))
         trace_stride = trace_num // trace_tot + 1
@@ -6035,7 +6038,7 @@ def fig4():
     )
 
     for idx in range(gmm):
-        mask = latent_trace == idx
+        mask = latent_plot == idx
         trace_mask = latent_trace == idx
         trace_num = np.sum(trace_mask.astype(int))
         trace_stride = trace_num // trace_tot + 1
