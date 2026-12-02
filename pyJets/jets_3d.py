@@ -5991,9 +5991,9 @@ def fig4():
                     numin_detailed / al_step
                 )
                 ax_list[0].plot(
-                    trace_data[idx2, :, 0][al_step * idx3 : al_step * (idx3 + 1) + 1]
+                    trace_data[idx2, :, 0][al_step * idx3 : al_step * (idx3 + 1)]
                     / r_e,
-                    trace_data[idx2, :, 1][al_step * idx3 : al_step * (idx3 + 1) + 1]
+                    trace_data[idx2, :, 1][al_step * idx3 : al_step * (idx3 + 1)]
                     / r_e,
                     color=CB_color_cycle[idx],
                     linewidth=1,
@@ -6072,9 +6072,9 @@ def fig4():
                     numin_detailed / al_step
                 )
                 ax_list[1].plot(
-                    trace_data[idx2, :, 0][al_step * idx3 : al_step * (idx3 + 1) + 1]
+                    trace_data[idx2, :, 0][al_step * idx3 : al_step * (idx3 + 1)]
                     / r_e,
-                    trace_data[idx2, :, 2][al_step * idx3 : al_step * (idx3 + 1) + 1]
+                    trace_data[idx2, :, 2][al_step * idx3 : al_step * (idx3 + 1)]
                     / r_e,
                     color=CB_color_cycle[idx],
                     linewidth=1,
