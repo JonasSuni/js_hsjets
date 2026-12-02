@@ -5894,10 +5894,10 @@ def fig4():
         trace_data[:, idx, 1] = y[::trace_every]
         trace_data[:, idx, 2] = z[::trace_every]
 
-    idx = state_range[-1]
+    idx = state_range_detailed[-1]
     fnr = tstart
     x, y, z, vx, vy, vz = read_ptr2_file(
-        indir + "state.{}.ptr".format(str(idx).zfill(7))
+        indir_detailed + "state.{}.ptr".format(str(idx).zfill(7))
     )
     meanx = np.nanmean(x) / r_e
     meany = np.nanmean(y) / r_e
@@ -5953,7 +5953,7 @@ def fig4():
     ax_list[0].plot(mp_x_of_y_fit, y_arr, color="k", zorder=5)
 
     for idx in range(gmm):
-        mask = latent == idx
+        mask = latent_trace == idx
         trace_mask = latent_trace == idx
         trace_num = np.sum(trace_mask.astype(int))
         trace_stride = trace_num // trace_tot + 1
@@ -6035,7 +6035,7 @@ def fig4():
     )
 
     for idx in range(gmm):
-        mask = latent == idx
+        mask = latent_trace == idx
         trace_mask = latent_trace == idx
         trace_num = np.sum(trace_mask.astype(int))
         trace_stride = trace_num // trace_tot + 1
