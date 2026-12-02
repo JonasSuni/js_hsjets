@@ -5999,6 +5999,7 @@ def fig4():
                     linewidth=1,
                     zorder=4,
                     alpha=a,
+                    solid_capstyle="butt",
                 )
 
     lgnd = ax_list[0].legend(loc="upper right", fontsize=20)
@@ -6080,6 +6081,7 @@ def fig4():
                     linewidth=1,
                     zorder=4,
                     alpha=a,
+                    solid_capstyle="butt",
                 )
 
     for ax in ax_list[:2]:
