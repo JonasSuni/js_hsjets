@@ -5962,7 +5962,7 @@ def fig4():
             zorder=3,
             label="G{}".format(idx + 1),
             s=1,
-            # alpha=0.5,
+            alpha=0.2,
         )
         # ax_list[2].scatter(
         #     vx[::plot_every][mask] / 1e3,
@@ -6036,7 +6036,7 @@ def fig4():
             zorder=3,
             label="G{}".format(idx + 1),
             s=1,
-            # alpha=0.5,
+            alpha=0.2,
         )
         # ax_list[3].scatter(
         #     vx[::plot_every][mask] / 1e3,
