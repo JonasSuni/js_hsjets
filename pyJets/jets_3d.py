@@ -5821,6 +5821,8 @@ def fig4():
     deterministic = True
     trace_tot = 32
     al_step = 5
+    alpha1 = 0.1
+    alpha2 = 1.0
 
     vmax = 2000
 
@@ -5963,7 +5965,7 @@ def fig4():
             zorder=3,
             label="G{}".format(idx + 1),
             s=1,
-            alpha=0.2,
+            alpha=alpha1,
         )
         # ax_list[2].scatter(
         #     vx[::plot_every][mask] / 1e3,
@@ -5987,9 +5989,9 @@ def fig4():
             if not trace_mask[idx2] or idx2 % trace_stride != 0:
                 continue
             for idx3 in range(int(numin_detailed / al_step)):
-                a = 1.0 * (1 - idx3 / int(numin_detailed / al_step)) + 0.2 * idx3 / int(
-                    numin_detailed / al_step
-                )
+                a = alpha2 * (
+                    1 - idx3 / int(numin_detailed / al_step)
+                ) + alpha1 * idx3 / int(numin_detailed / al_step)
                 ax_list[0].plot(
                     trace_data[idx2, :, 0][al_step * idx3 : al_step * (idx3 + 1) + 1]
                     / r_e,
@@ -6045,7 +6047,7 @@ def fig4():
             zorder=3,
             label="G{}".format(idx + 1),
             s=1,
-            alpha=0.2,
+            alpha=alpha1,
         )
         # ax_list[3].scatter(
         #     vx[::plot_every][mask] / 1e3,
@@ -6069,9 +6071,9 @@ def fig4():
             if not trace_mask[idx2] or idx2 % trace_stride != 0:
                 continue
             for idx3 in range(int(numin_detailed / al_step)):
-                a = 1.0 * (1 - idx3 / int(numin_detailed / al_step)) + 0.2 * idx3 / int(
-                    numin_detailed / al_step
-                )
+                a = alpha2 * (
+                    1 - idx3 / int(numin_detailed / al_step)
+                ) + alpha1 * idx3 / int(numin_detailed / al_step)
                 ax_list[1].plot(
                     trace_data[idx2, :, 0][al_step * idx3 : al_step * (idx3 + 1) + 1]
                     / r_e,
