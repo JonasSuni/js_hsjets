@@ -5943,10 +5943,10 @@ def fig4():
         useimshow=True,
     )
 
-    ax_list[0].plot(ms_x_of_y, y_arr, color="red", zorder=4)
+    ax_list[0].plot(ms_x_of_y, y_arr, color="red", zorder=6)
     ax_list[0].plot(ms_x_of_y_fit, y_arr, color="k", zorder=5)
 
-    ax_list[0].plot(mp_x_of_y, y_arr, color="red", zorder=4)
+    ax_list[0].plot(mp_x_of_y, y_arr, color="red", zorder=6)
     ax_list[0].plot(mp_x_of_y_fit, y_arr, color="k", zorder=5)
 
     for idx in range(gmm):
