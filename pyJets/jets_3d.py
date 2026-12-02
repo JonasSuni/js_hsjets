@@ -5820,6 +5820,7 @@ def fig4():
     trace_every = 200
     deterministic = True
     trace_tot = 32
+    al_step = 2
 
     vmax = 2000
 
@@ -5985,13 +5986,20 @@ def fig4():
         for idx2 in range(latent_trace.size):
             if not trace_mask[idx2] or idx2 % trace_stride != 0:
                 continue
-            ax_list[0].plot(
-                trace_data[idx2, :, 0] / r_e,
-                trace_data[idx2, :, 1] / r_e,
-                color=CB_color_cycle[idx],
-                linewidth=1,
-                zorder=4,
-            )
+            for idx3 in range(int(numin_detailed / al_step)):
+                a = 0.2 * (1 - idx3 / int(numin_detailed / al_step)) + 1.0 * idx3 / int(
+                    numin_detailed / al_step
+                )
+                ax_list[0].plot(
+                    trace_data[idx2, :, 0][al_step * idx3 : al_step * (idx3 + 1) + 1]
+                    / r_e,
+                    trace_data[idx2, :, 1][al_step * idx3 : al_step * (idx3 + 1) + 1]
+                    / r_e,
+                    color=CB_color_cycle[idx],
+                    linewidth=1,
+                    zorder=4,
+                    alpha=a,
+                )
 
     lgnd = ax_list[0].legend(loc="upper right", fontsize=20)
 
@@ -6059,13 +6067,20 @@ def fig4():
         for idx2 in range(latent_trace.size):
             if not trace_mask[idx2] or idx2 % trace_stride != 0:
                 continue
-            ax_list[1].plot(
-                trace_data[idx2, :, 0] / r_e,
-                trace_data[idx2, :, 2] / r_e,
-                color=CB_color_cycle[idx],
-                linewidth=1,
-                zorder=4,
-            )
+            for idx3 in range(int(numin_detailed / al_step)):
+                a = 0.2 * (1 - idx3 / int(numin_detailed / al_step)) + 1.0 * idx3 / int(
+                    numin_detailed / al_step
+                )
+                ax_list[1].plot(
+                    trace_data[idx2, :, 0][al_step * idx3 : al_step * (idx3 + 1) + 1]
+                    / r_e,
+                    trace_data[idx2, :, 2][al_step * idx3 : al_step * (idx3 + 1) + 1]
+                    / r_e,
+                    color=CB_color_cycle[idx],
+                    linewidth=1,
+                    zorder=4,
+                    alpha=a,
+                )
 
     for ax in ax_list[:2]:
         ax.grid()
