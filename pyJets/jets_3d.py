@@ -5820,7 +5820,7 @@ def fig4():
     trace_every = 200
     deterministic = True
     trace_tot = 32
-    al_step = 2
+    al_step = 10
 
     vmax = 2000
 
@@ -5987,7 +5987,7 @@ def fig4():
             if not trace_mask[idx2] or idx2 % trace_stride != 0:
                 continue
             for idx3 in range(int(numin_detailed / al_step)):
-                a = 0.2 * (1 - idx3 / int(numin_detailed / al_step)) + 1.0 * idx3 / int(
+                a = 1.0 * (1 - idx3 / int(numin_detailed / al_step)) + 0.2 * idx3 / int(
                     numin_detailed / al_step
                 )
                 ax_list[0].plot(
@@ -6068,7 +6068,7 @@ def fig4():
             if not trace_mask[idx2] or idx2 % trace_stride != 0:
                 continue
             for idx3 in range(int(numin_detailed / al_step)):
-                a = 0.2 * (1 - idx3 / int(numin_detailed / al_step)) + 1.0 * idx3 / int(
+                a = 1.0 * (1 - idx3 / int(numin_detailed / al_step)) + 0.2 * idx3 / int(
                     numin_detailed / al_step
                 )
                 ax_list[1].plot(
