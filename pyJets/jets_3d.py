@@ -6191,7 +6191,7 @@ def fig4_alt():
     x, y, z, vx, vy, vz = read_ptr2_file(
         indir_detailed + "state.{}.ptr".format(str(idx).zfill(7))
     )
-    fig, ax_list = plt.subplots(3, 1, figsize=(10, 10), layout="compressed")
+    fig, ax_list = plt.subplots(7, 1, figsize=(10, 12), layout="compressed")
 
     ax_list = ax_list.flatten()
 
@@ -6212,12 +6212,40 @@ def fig4_alt():
             )
             ax_list[1].plot(
                 state_range_detailed,
-                v_trace_data[idx2, :, 0][::-1] / 1e3,
+                trace_data[idx2, :, 1][::-1] / r_e,
                 color=CB_color_cycle[idx],
                 linewidth=1,
                 zorder=4,
             )
             ax_list[2].plot(
+                state_range_detailed,
+                trace_data[idx2, :, 2][::-1] / r_e,
+                color=CB_color_cycle[idx],
+                linewidth=1,
+                zorder=4,
+            )
+            ax_list[3].plot(
+                state_range_detailed,
+                v_trace_data[idx2, :, 0][::-1] / 1e3,
+                color=CB_color_cycle[idx],
+                linewidth=1,
+                zorder=4,
+            )
+            ax_list[4].plot(
+                state_range_detailed,
+                v_trace_data[idx2, :, 1][::-1] / 1e3,
+                color=CB_color_cycle[idx],
+                linewidth=1,
+                zorder=4,
+            )
+            ax_list[5].plot(
+                state_range_detailed,
+                v_trace_data[idx2, :, 2][::-1] / 1e3,
+                color=CB_color_cycle[idx],
+                linewidth=1,
+                zorder=4,
+            )
+            ax_list[6].plot(
                 state_range_detailed,
                 0.5
                 * m_p
@@ -6232,7 +6260,7 @@ def fig4_alt():
                 zorder=4,
             )
 
-    ax_labs = ["X", "VX", "Ekin"]
+    ax_labs = ["X", "Y", "Z", "VX", "VY", "VZ", "Ekin"]
 
     for idx, ax in enumerate(ax_list):
         ax.grid()
@@ -6240,6 +6268,7 @@ def fig4_alt():
         ax.set_xlim(state_range_detailed[0], state_range_detailed[-1])
         ax.tick_params(labelsize=20)
         ax.set_ylabel(ax_labs[idx], fontsize=20)
+        ax.label_outer()
 
     fig.savefig(outdir + "fig4_alt.png", dpi=300, bbox_inches="tight")
     fig.savefig(outdir + "fig4_alt.pdf", dpi=300, bbox_inches="tight")
