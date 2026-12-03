@@ -6118,3 +6118,182 @@ def fig4():
     fig.savefig(outdir + "fig4.pdf", dpi=300, bbox_inches="tight")
     plt.close(fig)
     print("Plotted fig 4")
+
+
+def fig4_alt():
+
+    cellid = 159062320
+    coords = [12.478, -4.944, -3.532]
+    t0 = 885
+    t1 = 895
+    runid = "FIF"
+    tstart = 890
+    outdir = wrkdir_DNR + "Figs/"
+    gmm = 2
+    plot_every = 10
+    trace_every = 200
+    deterministic = True
+    trace_tot = 32
+    al_step = 5
+    alpha1 = 0.1
+    alpha2 = 1.0
+
+    vmax = 2000
+
+    if runid == "FIF":
+        extrafix = ""
+        bulkpath = bulkpath_FIF
+    elif runid == "FIL":
+        extrafix = "/FIL/"
+        bulkpath = bulkpath_FIL
+
+    vlsvobj = pt.vlsvfile.VlsvReader(
+        bulkpath + "bulk1.{}.vlsv".format(str(tstart).zfill(7))
+    )
+    x0, y0, z0 = vlsvobj.get_cell_coordinates(cellid) / r_e
+
+    indir = wrkdir_DNR + "traces/{}/tracking/{}_{}/".format(runid, cellid, tstart)
+    infiles = os.listdir(indir)
+    numin = len(infiles)
+
+    indir_detailed = wrkdir_DNR + "traces/{}/detailed_tracking/{}_{}/bw/".format(
+        runid, cellid, tstart
+    )
+    infiles_detailed = os.listdir(indir_detailed)
+    numin_detailed = len(infiles_detailed)
+    state_range_detailed = np.arange(numin_detailed, dtype=int)
+
+    fnr_range = np.arange(tstart - numin + 1, tstart + 1, dtype=int)[::-1]
+    state_range = np.arange(numin, dtype=int)
+    y_arr = np.linspace(-20, 20, 401)
+    z_arr = np.linspace(-20, 20, 401)
+
+    xhist = np.linspace(x0 - 5, x0 + 5, 1001, dtype=float)
+    yhist = np.linspace(y0 - 5, y0 + 5, 1001, dtype=float)
+    zhist = np.linspace(z0 - 5, z0 + 5, 1001, dtype=float)
+
+    vxhist = np.linspace(-vmax, vmax, 1001, dtype=float)
+
+    weights, means, covs = get_gmm_params(gmm, cellid, tstart)
+    for idx in range(gmm):
+        means[idx] *= 1e3
+        covs[idx] *= 1e6
+    mixture = GMM(gmm, weights, means, covs)
+    t0arr, x00, y00, z00, vx0, vy0, vz0 = np.loadtxt(
+        wrkdir_DNR + "traces/{}/samples/{}_{}.txt".format(runid, cellid, tstart),
+        delimiter=",",
+    ).T
+
+    varr = np.array([vx0, vy0, vz0]).T
+    latent = mixture.component_lottery(varr, deterministic=deterministic)[::plot_every]
+
+    mixture_detailed = GMM(gmm, weights, means, covs)
+    t0arr, x00, y00, z00, vx0_detailed, vy0_detailed, vz0_detailed = np.loadtxt(
+        wrkdir_DNR
+        + "traces/{}/detailed_samples/{}_{}.txt".format(runid, cellid, tstart),
+        delimiter=",",
+    ).T
+    varr_detailed = np.array([vx0_detailed, vy0_detailed, vz0_detailed]).T
+    latent_trace = mixture_detailed.component_lottery(
+        varr_detailed, deterministic=deterministic
+    )[::trace_every]
+    latent_plot = mixture_detailed.component_lottery(
+        varr_detailed, deterministic=deterministic
+    )[::plot_every]
+
+    trace_data = np.zeros((latent_trace.size, numin_detailed, 3), dtype=float)
+    v_trace_data = np.zeros((latent_trace.size, numin_detailed, 3), dtype=float)
+
+    for idx in state_range_detailed:
+        x, y, z, vx, vy, vz = read_ptr2_file(
+            indir_detailed + "state.{}.ptr".format(str(idx).zfill(7))
+        )
+        trace_data[:, idx, 0] = x[::trace_every]
+        trace_data[:, idx, 1] = y[::trace_every]
+        trace_data[:, idx, 2] = z[::trace_every]
+        v_trace_data[:, idx, 0] = vx[::trace_every]
+        v_trace_data[:, idx, 1] = vy[::trace_every]
+        v_trace_data[:, idx, 2] = vz[::trace_every]
+
+    idx = state_range_detailed[-1]
+    fnr = tstart
+    x, y, z, vx, vy, vz = read_ptr2_file(
+        indir_detailed + "state.{}.ptr".format(str(idx).zfill(7))
+    )
+    meanx = np.nanmean(x) / r_e
+    meany = np.nanmean(y) / r_e
+    meanz = np.nanmean(z) / r_e
+    coeff_ms = np.loadtxt(wrkdir_DNR + extrafix + "bs_mp/{}.bs.ms".format(fnr))
+    rawpoints_ms = np.loadtxt(
+        wrkdir_DNR + extrafix + "raw_bs_coords/{}.coords.ms".format(fnr)
+    )
+    interpolator_ms = LinearNDInterpolator(rawpoints_ms[:, 1:], rawpoints_ms[:, 0])
+    ms_x_of_y = interpolator_ms(y_arr, np.ones_like(z_arr) * coords[2])
+    ms_x_of_z = interpolator_ms(np.ones_like(y_arr) * coords[1], z_arr)
+    ms_x_of_y_fit = polyval_2d(coeff_ms, y_arr, np.ones_like(z_arr) * coords[2])
+    ms_x_of_z_fit = polyval_2d(coeff_ms, np.ones_like(y_arr) * coords[1], z_arr)
+
+    coeff_mp = np.loadtxt(wrkdir_DNR + extrafix + "bs_mp/{}.mp".format(fnr))
+    rawpoints_mp = np.loadtxt(
+        wrkdir_DNR + extrafix + "raw_mp_coords/{}.coords".format(fnr)
+    )
+    interpolator_mp = LinearNDInterpolator(rawpoints_mp[:, 1:], rawpoints_mp[:, 0])
+    mp_x_of_y = interpolator_mp(y_arr, np.ones_like(z_arr) * coords[2])
+    mp_x_of_z = interpolator_mp(np.ones_like(y_arr) * coords[1], z_arr)
+    mp_x_of_y_fit = polyval_2d(coeff_mp, y_arr, np.ones_like(z_arr) * coords[2])
+    mp_x_of_z_fit = polyval_2d(coeff_mp, np.ones_like(y_arr) * coords[1], z_arr)
+
+    fig, ax_list = plt.subplots(3, 1, figsize=(8, 12), layout="compressed")
+
+    ax_list = ax_list.flatten()
+
+    for idx in range(gmm):
+        mask = latent_plot == idx
+        trace_mask = latent_trace == idx
+        trace_num = np.sum(trace_mask.astype(int))
+        trace_stride = trace_num // trace_tot + 1
+
+        for idx2 in range(latent_trace.size):
+            if not trace_mask[idx2] or idx2 % trace_stride != 0:
+                continue
+            ax_list[0].plot(
+                state_range_detailed,
+                trace_data[idx2, :, 0],
+                color=CB_color_cycle[idx],
+                linewidth=1,
+                zorder=4,
+            )
+            ax_list[1].plot(
+                state_range_detailed,
+                v_trace_data[idx2, :, 0],
+                color=CB_color_cycle[idx],
+                linewidth=1,
+                zorder=4,
+            )
+            ax_list[2].plot(
+                state_range_detailed,
+                0.5
+                * m_p
+                * (
+                    v_trace_data[idx2, :, 0] ** 2
+                    + v_trace_data[idx2, :, 1] ** 2
+                    + v_trace_data[idx2, :, 2] ** 2
+                ),
+                color=CB_color_cycle[idx],
+                linewidth=1,
+                zorder=4,
+            )
+
+    ax_labs = ["X", "VX", "Ekin"]
+
+    for idx, ax in enumerate(ax_list):
+        ax.grid()
+        ax.set_xlabel("t", fontsize=20)
+        ax.set_xlim(state_range_detailed[0], state_range_detailed[-1])
+        ax.tick_params(labelsize=20)
+        ax.set_ylabel(ax_labs[idx], fontsize=20)
+
+    fig.savefig(outdir + "fig4_alt.png", dpi=300, bbox_inches="tight")
+    fig.savefig(outdir + "fig4_alt.pdf", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    print("Plotted fig 4 ALT")
