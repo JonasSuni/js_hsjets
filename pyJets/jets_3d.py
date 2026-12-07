@@ -5816,8 +5816,8 @@ def fig4():
     tstart = 890
     outdir = wrkdir_DNR + "Figs/"
     gmm = 2
-    plot_every = 10
-    trace_every = 200
+    plot_every = 8
+    trace_every = 128
     deterministic = True
     trace_tot = 32
     al_step = 5
