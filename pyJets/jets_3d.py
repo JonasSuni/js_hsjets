@@ -5966,7 +5966,6 @@ def fig4():
             marker=".",
             color=CB_color_cycle[idx],
             zorder=3,
-            label="G{}".format(idx + 1),
             s=1,
             alpha=alpha1,
         )
@@ -5985,6 +5984,7 @@ def fig4():
             np.nanmean(y[::plot_every][mask] / r_e),
             "o",
             color=CB_color_cycle[idx],
+            label="G{}".format(idx + 1),
             markeredgecolor="black",
             zorder=5,
         )
@@ -6048,7 +6048,6 @@ def fig4():
             marker=".",
             color=CB_color_cycle[idx],
             zorder=3,
-            label="G{}".format(idx + 1),
             s=1,
             alpha=alpha1,
         )
@@ -6067,6 +6066,7 @@ def fig4():
             np.nanmean(z[::plot_every][mask] / r_e),
             "o",
             color=CB_color_cycle[idx],
+            label="G{}".format(idx + 1),
             markeredgecolor="black",
             zorder=5,
         )
