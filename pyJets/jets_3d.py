@@ -5948,6 +5948,7 @@ def fig4():
         cutpointre=coords[2],
         useimshow=True,
         streamlines="vg_b_vol",
+        streamlinedensity=10,
     )
 
     ax_list[0].plot(ms_x_of_y, y_arr, color="red", zorder=6)
@@ -6037,6 +6038,7 @@ def fig4():
         cutpointre=coords[1],
         useimshow=True,
         streamlines="vg_b_vol",
+        streamlinedensity=10,
     )
 
     for idx in range(gmm):
