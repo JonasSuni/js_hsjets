@@ -6102,10 +6102,10 @@ def fig4():
         # ax.set_title("t = {}s".format(fnr), fontsize=24)
         ax.tick_params(labelsize=20)
     ax_list[0].set_title(
-        "$z$ = {:.3f} $R_\\mathrm{E}$".format(coords[2]), fontsize=24, pad=10
+        "$z$ = {:.3f}".format(coords[2]) + " $R_\\mathrm{E}$", fontsize=24, pad=10
     )
     ax_list[1].set_title(
-        "$y$ = {:.3f} $R_\\mathrm{E}$".format(coords[1]), fontsize=24, pad=10
+        "$y$ = {:.3f}".format(coords[1]) + " $R_\\mathrm{E}$", fontsize=24, pad=10
     )
     # for ax in ax_list[2:]:
     #     ax.grid()
