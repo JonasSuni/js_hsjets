@@ -6097,10 +6097,16 @@ def fig4():
 
     for ax in ax_list[:2]:
         ax.grid()
-        ax.set_xlabel("X", fontsize=20)
+        ax.set_xlabel("$x\\,R_\\mathrm{E}$", fontsize=20, labelpad=10)
         ax.set_xlim(x0 - 3, x0 + 3)
-        ax.set_title("t = {}s".format(fnr), fontsize=24)
+        # ax.set_title("t = {}s".format(fnr), fontsize=24)
         ax.tick_params(labelsize=20)
+    ax_list[0].set_title(
+        "$z$ = {:.3f} $R_\\mathrm{E}$".format(coords[2]), fontsize=24, pad=10
+    )
+    ax_list[1].set_title(
+        "$y$ = {:.3f} $R_\\mathrm{E}$".format(coords[1]), fontsize=24, pad=10
+    )
     # for ax in ax_list[2:]:
     #     ax.grid()
     #     ax.set_xlabel("vx")
@@ -6108,8 +6114,8 @@ def fig4():
     #     ax.set_ylim(-vmax, vmax)
     # ax_list[2].set_ylabel("vy")
     # ax_list[3].set_ylabel("vz")
-    ax_list[0].set_ylabel("Y", fontsize=20)
-    ax_list[1].set_ylabel("Z", fontsize=20)
+    ax_list[0].set_ylabel("$z\\,R_\\mathrm{E}$", fontsize=20, labelpad=10)
+    ax_list[1].set_ylabel("$y\\,R_\\mathrm{E}$", fontsize=20, labelpad=10)
     ax_list[0].set_ylim(y0 - 3, y0 + 3)
     ax_list[1].set_ylim(z0 - 3, z0 + 3)
 
