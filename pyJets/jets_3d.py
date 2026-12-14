@@ -5970,6 +5970,7 @@ def fig4():
             zorder=3,
             s=1,
             alpha=alpha1,
+            rasterized=True,
         )
         # ax_list[2].scatter(
         #     vx[::plot_every][mask] / 1e3,
@@ -6054,6 +6055,7 @@ def fig4():
             zorder=3,
             s=1,
             alpha=alpha1,
+            rasterized=True,
         )
         # ax_list[3].scatter(
         #     vx[::plot_every][mask] / 1e3,
