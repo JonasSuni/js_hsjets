@@ -5816,7 +5816,7 @@ def fig4():
     tstart = 890
     outdir = wrkdir_DNR + "Figs/"
     gmm = 2
-    plot_every = 8
+    plot_every = 1
     trace_every = 128
     deterministic = True
     trace_tot = 32
@@ -5947,8 +5947,8 @@ def fig4():
         usesci=False,
         cutpointre=coords[2],
         useimshow=True,
-        streamlines="vg_b_vol",
-        streamlinedensity=10,
+        # streamlines="vg_b_vol",
+        # streamlinedensity=10,
     )
 
     ax_list[0].plot(ms_x_of_y, y_arr, color="red", zorder=6)
@@ -6037,8 +6037,8 @@ def fig4():
         usesci=False,
         cutpointre=coords[1],
         useimshow=True,
-        streamlines="vg_b_vol",
-        streamlinedensity=10,
+        # streamlines="vg_b_vol",
+        # streamlinedensity=10,
     )
 
     for idx in range(gmm):
