@@ -6114,8 +6114,8 @@ def fig4():
     #     ax.set_ylim(-vmax, vmax)
     # ax_list[2].set_ylabel("vy")
     # ax_list[3].set_ylabel("vz")
-    ax_list[0].set_ylabel("$z\\,[R_\\mathrm{E}]$", fontsize=20, labelpad=10)
-    ax_list[1].set_ylabel("$y\\,[R_\\mathrm{E}]$", fontsize=20, labelpad=10)
+    ax_list[0].set_ylabel("$y\\,[R_\\mathrm{E}]$", fontsize=20, labelpad=10)
+    ax_list[1].set_ylabel("$z\\,[R_\\mathrm{E}]$", fontsize=20, labelpad=10)
     ax_list[0].set_ylim(y0 - 3, y0 + 3)
     ax_list[1].set_ylim(z0 - 3, z0 + 3)
 
