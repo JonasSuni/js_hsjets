@@ -5714,13 +5714,23 @@ def fig3():
     vobj = pt.vlsvfile.VlsvReader(
         bulkpath_FIF + "bulk1.{}.vlsv".format(str(fnr).zfill(7))
     )
+    vobj_pre = pt.vlsvfile.VlsvReader(
+        bulkpath_FIF + "bulk1.{}.vlsv".format(str(fnr - 20).zfill(7))
+    )
+    vobj_post = pt.vlsvfile.VlsvReader(
+        bulkpath_FIF + "bulk1.{}.vlsv".format(str(fnr + 20).zfill(7))
+    )
     B = vobj.read_variable("vg_b_vol", cellids=ci)
     rho = vobj.read_variable("proton/vg_rho", cellids=ci)
     vbulk = vobj.read_variable("proton/vg_v", cellids=ci)
     ttensor = vobj.read_variable("proton/vg_ttensor", cellids=ci)
 
-    fig, ax_list = plt.subplots(1, 3, figsize=(15, 6), layout="compressed")
+    fig, ax_arr = plt.subplots(3, 3, figsize=(15, 18), layout="compressed")
     cb_ax = fig.add_axes((1.01, 0.25, 0.01, 0.6))
+
+    ax_list = ax_arr[1, :]
+    ax_pre = ax_arr[0, :]
+    ax_post = ax_arr[2, :]
 
     boxwidth = 2500e3
     cmap = "buda"
@@ -5786,6 +5796,44 @@ def fig3():
             "o",
             color="red",
             label="$\\langle u \\rangle_\\mathrm{3\\,min}$",
+        )
+        pt.plot.plot_vdf(
+            axes=ax_pre[idx],
+            vlsvobj=vobj_pre,
+            cellids=[ci],
+            colormap=cmap,
+            bvector=1,
+            xy=cut_tuples[idx][0],
+            xz=cut_tuples[idx][1],
+            yz=cut_tuples[idx][2],
+            slicethick=0,
+            box=[-boxwidth, boxwidth, -boxwidth, boxwidth],
+            scale=2,
+            fmin=1e-10,
+            fmax=1e-4,
+            contours=7,
+            nocb=True,
+            title="",
+            useimshow=True,
+        )
+        pt.plot.plot_vdf(
+            axes=ax_post[idx],
+            vlsvobj=vobj_post,
+            cellids=[ci],
+            colormap=cmap,
+            bvector=1,
+            xy=cut_tuples[idx][0],
+            xz=cut_tuples[idx][1],
+            yz=cut_tuples[idx][2],
+            slicethick=0,
+            box=[-boxwidth, boxwidth, -boxwidth, boxwidth],
+            scale=2,
+            fmin=1e-10,
+            fmax=1e-4,
+            contours=7,
+            nocb=True,
+            title="",
+            useimshow=True,
         )
 
     ax_list[0].legend()
