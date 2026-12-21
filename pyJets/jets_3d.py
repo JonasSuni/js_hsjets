@@ -5836,7 +5836,13 @@ def fig3():
             useimshow=True,
         )
 
+    times_list = ["$t_\\mathrm{max}-20$", "$t_\\mathrm{max}$", "$t_\\mathrm{max}+20$"]
     ax_list[0].legend()
+    for idx in range(len(ax_pre)):
+        ax_pre[idx].set_xlabel("")
+        ax_list[idx].set_xlabel("")
+    for idx, ax in enumerate(ax_arr[:, 0]):
+        ax.set_ylabel(times_list[idx] + "\n" + ax.get_ylabel)
 
     h, l = ax_list[0].get_legend_handles_labels()
     ax_list[0].legend(handles=h, labels=["G1", "G2", l[2], l[3]], fontsize=16, ncols=2)
