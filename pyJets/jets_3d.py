@@ -5715,10 +5715,10 @@ def fig3():
         bulkpath_FIF + "bulk1.{}.vlsv".format(str(fnr).zfill(7))
     )
     vobj_pre = pt.vlsvfile.VlsvReader(
-        bulkpath_FIF + "bulk1.{}.vlsv".format(str(fnr - 20).zfill(7))
+        bulkpath_FIF + "bulk1.{}.vlsv".format(str(fnr - 10).zfill(7))
     )
     vobj_post = pt.vlsvfile.VlsvReader(
-        bulkpath_FIF + "bulk1.{}.vlsv".format(str(fnr + 20).zfill(7))
+        bulkpath_FIF + "bulk1.{}.vlsv".format(str(fnr + 10).zfill(7))
     )
     B = vobj.read_variable("vg_b_vol", cellids=ci)
     rho = vobj.read_variable("proton/vg_rho", cellids=ci)
@@ -5836,7 +5836,7 @@ def fig3():
             useimshow=True,
         )
 
-    times_list = ["$t_\\mathrm{max}-20$", "$t_\\mathrm{max}$", "$t_\\mathrm{max}+20$"]
+    times_list = ["$t_\\mathrm{max}-10$", "$t_\\mathrm{max}$", "$t_\\mathrm{max}+10$"]
     ax_list[0].legend()
     for idx in range(len(ax_pre)):
         ax_pre[idx].set_xlabel("")
