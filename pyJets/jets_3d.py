@@ -6006,7 +6006,7 @@ def fig4():
     fig, ax_arr = plt.subplots(2, 2, figsize=(15, 16), layout="compressed")
     ax_list = ax_arr[1, :]
     ax_pre = ax_arr[0, :]
-    cbax = fig.add_axes((1.01, 0.1, 0.01, 0.8))
+    cbax = fig.add_axes((1.01, 0.1, 0.03, 0.8))
 
     pt.plot.plot_colormap3dslice(
         filename=bulkpath + "bulk1.{}.vlsv".format(str(fnr).zfill(7)),
@@ -6303,7 +6303,7 @@ def fig4():
     ax_pre[0].set_ylim(y0 - 3, y0 + 3)
     ax_pre[1].set_ylim(z0 - 3, z0 + 3)
 
-    pre_labs = ["$t_\\mathrm{max}-29$", "$t_\\mathrm{max}$"]
+    pre_labs = ["$t_\\mathrm{bw}$", "$t_\\mathrm{max}$"]
     for idx, ax in enumerate(ax_arr[:, 0]):
         ax.set_ylabel(
             pre_labs[idx] + "\n\n" + ax.get_ylabel(), fontsize=24, labelpad=10
