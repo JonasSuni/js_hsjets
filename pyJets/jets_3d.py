@@ -5726,7 +5726,7 @@ def fig3():
     ttensor = vobj.read_variable("proton/vg_ttensor", cellids=ci)
 
     fig, ax_arr = plt.subplots(3, 3, figsize=(15, 18), layout="compressed")
-    cb_ax = fig.add_axes((1.01, 0.25, 0.01, 0.6))
+    cb_ax = fig.add_axes((1.01, 0.25, 0.03, 0.6))
 
     ax_list = ax_arr[1, :]
     ax_pre = ax_arr[0, :]
