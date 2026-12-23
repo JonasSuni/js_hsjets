@@ -5979,13 +5979,36 @@ def fig4():
     mp_x_of_y_fit = polyval_2d(coeff_mp, y_arr, np.ones_like(z_arr) * coords[2])
     mp_x_of_z_fit = polyval_2d(coeff_mp, np.ones_like(y_arr) * coords[1], z_arr)
 
-    fig, ax_list = plt.subplots(1, 2, figsize=(15, 8), layout="compressed")
-    ax_list = ax_list.flatten()
+    fig, ax_arr = plt.subplots(2, 2, figsize=(15, 16), layout="compressed")
+    ax_list = ax_arr[1, :]
+    ax_pre = ax_arr[0, :]
     cbax = fig.add_axes((1.01, 0.1, 0.01, 0.8))
 
     pt.plot.plot_colormap3dslice(
         filename=bulkpath + "bulk1.{}.vlsv".format(str(fnr).zfill(7)),
         axes=ax_list[0],
+        var="vg_b_vol",
+        operator="z",
+        vmin=-5.1,
+        vmax=4.9,
+        colormap="bam",
+        lin=10,
+        nocb=True,
+        normal="z",
+        title="",
+        # noxlabels=1,
+        # noylabels=1,
+        vscale=1e9,
+        usesci=False,
+        cutpointre=coords[2],
+        useimshow=True,
+        # streamlines="vg_b_vol",
+        # streamlinedensity=10,
+    )
+
+    pt.plot.plot_colormap3dslice(
+        filename=bulkpath + "bulk1.{}.vlsv".format(str(fnr - 29).zfill(7)),
+        axes=ax_pre[0],
         var="vg_b_vol",
         operator="z",
         vmin=-5.1,
@@ -6086,6 +6109,28 @@ def fig4():
         title="",
         cbtitle="",
         cbaxes=cbax,
+        # noxlabels=1,
+        # noylabels=1,
+        vscale=1e9,
+        usesci=False,
+        cutpointre=coords[1],
+        useimshow=True,
+        # streamlines="vg_b_vol",
+        # streamlinedensity=10,
+    )
+
+    pt.plot.plot_colormap3dslice(
+        filename=bulkpath + "bulk1.{}.vlsv".format(str(fnr - 29).zfill(7)),
+        axes=ax_pre[1],
+        var="vg_b_vol",
+        operator="z",
+        vmin=-5.1,
+        vmax=4.9,
+        colormap="bam",
+        lin=10,
+        nocb=True,
+        normal="y",
+        title="",
         # noxlabels=1,
         # noylabels=1,
         vscale=1e9,
