@@ -6276,7 +6276,7 @@ def fig4():
         ax.tick_params(labelsize=20)
     for ax in ax_pre[:2]:
         ax.grid()
-        # ax.set_xlabel("$x\\,[R_\\mathrm{E}]$", fontsize=20, labelpad=10)
+        ax.set_xlabel("")
         ax.set_xlim(x0 - 3, x0 + 3)
         # ax.set_title("t = {}s".format(fnr), fontsize=24)
         ax.tick_params(labelsize=20)
