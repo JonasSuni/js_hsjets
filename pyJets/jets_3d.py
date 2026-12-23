@@ -5979,6 +5979,30 @@ def fig4():
     mp_x_of_y_fit = polyval_2d(coeff_mp, y_arr, np.ones_like(z_arr) * coords[2])
     mp_x_of_z_fit = polyval_2d(coeff_mp, np.ones_like(y_arr) * coords[1], z_arr)
 
+    coeff_ms_pre = np.loadtxt(wrkdir_DNR + extrafix + "bs_mp/{}.bs.ms".format(fnr - 29))
+    rawpoints_ms_pre = np.loadtxt(
+        wrkdir_DNR + extrafix + "raw_bs_coords/{}.coords.ms".format(fnr - 29)
+    )
+    interpolator_ms_pre = LinearNDInterpolator(
+        rawpoints_ms_pre[:, 1:], rawpoints_ms_pre[:, 0]
+    )
+    ms_x_of_y_pre = interpolator_ms_pre(y_arr, np.ones_like(z_arr) * coords[2])
+    ms_x_of_z_pre = interpolator_ms_pre(np.ones_like(y_arr) * coords[1], z_arr)
+    ms_x_of_y_fit_pre = polyval_2d(coeff_ms_pre, y_arr, np.ones_like(z_arr) * coords[2])
+    ms_x_of_z_fit_pre = polyval_2d(coeff_ms_pre, np.ones_like(y_arr) * coords[1], z_arr)
+
+    coeff_mp_pre = np.loadtxt(wrkdir_DNR + extrafix + "bs_mp/{}.mp".format(fnr - 29))
+    rawpoints_mp_pre = np.loadtxt(
+        wrkdir_DNR + extrafix + "raw_mp_coords/{}.coords".format(fnr - 29)
+    )
+    interpolator_mp_pre = LinearNDInterpolator(
+        rawpoints_mp_pre[:, 1:], rawpoints_mp_pre[:, 0]
+    )
+    mp_x_of_y_pre = interpolator_mp_pre(y_arr, np.ones_like(z_arr) * coords[2])
+    mp_x_of_z_pre = interpolator_mp_pre(np.ones_like(y_arr) * coords[1], z_arr)
+    mp_x_of_y_fit_pre = polyval_2d(coeff_mp_pre, y_arr, np.ones_like(z_arr) * coords[2])
+    mp_x_of_z_fit_pre = polyval_2d(coeff_mp_pre, np.ones_like(y_arr) * coords[1], z_arr)
+
     fig, ax_arr = plt.subplots(2, 2, figsize=(15, 16), layout="compressed")
     ax_list = ax_arr[1, :]
     ax_pre = ax_arr[0, :]
@@ -6033,6 +6057,12 @@ def fig4():
 
     ax_list[0].plot(mp_x_of_y, y_arr, color="red", zorder=6)
     ax_list[0].plot(mp_x_of_y_fit, y_arr, color="k", zorder=5)
+
+    ax_pre[0].plot(ms_x_of_y_pre, y_arr, color="red", zorder=6)
+    ax_pre[0].plot(ms_x_of_y_fit_pre, y_arr, color="k", zorder=5)
+
+    ax_pre[0].plot(mp_x_of_y_pre, y_arr, color="red", zorder=6)
+    ax_pre[0].plot(mp_x_of_y_fit_pre, y_arr, color="k", zorder=5)
 
     for idx in range(gmm):
         mask = latent_plot == idx
@@ -6094,6 +6124,12 @@ def fig4():
 
     ax_list[1].plot(mp_x_of_z, z_arr, color="red", zorder=6)
     ax_list[1].plot(mp_x_of_z_fit, z_arr, color="k", zorder=5)
+
+    ax_pre[1].plot(ms_x_of_z_pre, z_arr, color="red", zorder=6)
+    ax_pre[1].plot(ms_x_of_z_fit_pre, z_arr, color="k", zorder=5)
+
+    ax_pre[1].plot(mp_x_of_z_pre, z_arr, color="red", zorder=6)
+    ax_pre[1].plot(mp_x_of_z_fit_pre, z_arr, color="k", zorder=5)
 
     pt.plot.plot_colormap3dslice(
         filename=bulkpath + "bulk1.{}.vlsv".format(str(fnr).zfill(7)),
