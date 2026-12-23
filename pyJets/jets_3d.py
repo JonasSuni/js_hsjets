@@ -6270,21 +6270,21 @@ def fig4():
 
     for ax in ax_list[:2]:
         ax.grid()
-        ax.set_xlabel("$x\\,[R_\\mathrm{E}]$", fontsize=20, labelpad=10)
+        ax.set_xlabel("$x\\,[R_\\mathrm{E}]$", fontsize=24, labelpad=10)
         ax.set_xlim(x0 - 3, x0 + 3)
         # ax.set_title("t = {}s".format(fnr), fontsize=24)
         ax.tick_params(labelsize=20)
     for ax in ax_pre[:2]:
         ax.grid()
-        ax.set_xlabel("$x\\,[R_\\mathrm{E}]$", fontsize=20, labelpad=10)
+        # ax.set_xlabel("$x\\,[R_\\mathrm{E}]$", fontsize=20, labelpad=10)
         ax.set_xlim(x0 - 3, x0 + 3)
         # ax.set_title("t = {}s".format(fnr), fontsize=24)
         ax.tick_params(labelsize=20)
-    ax_list[0].set_title(
-        "$z$ = {:.3f}".format(coords[2]) + " $R_\\mathrm{E}$", fontsize=24, pad=10
+    ax_pre[0].set_title(
+        "$z$ = {:.3f}".format(coords[2]) + " $R_\\mathrm{E}$", fontsize=28, pad=10
     )
-    ax_list[1].set_title(
-        "$y$ = {:.3f}".format(coords[1]) + " $R_\\mathrm{E}$", fontsize=24, pad=10
+    ax_pre[1].set_title(
+        "$y$ = {:.3f}".format(coords[1]) + " $R_\\mathrm{E}$", fontsize=28, pad=10
     )
     # for ax in ax_list[2:]:
     #     ax.grid()
@@ -6302,6 +6302,12 @@ def fig4():
     ax_pre[1].set_ylabel("$z\\,[R_\\mathrm{E}]$", fontsize=20, labelpad=10)
     ax_pre[0].set_ylim(y0 - 3, y0 + 3)
     ax_pre[1].set_ylim(z0 - 3, z0 + 3)
+
+    pre_labs = ["$t_\\mathrm{max}-29$", "$t_\\mathrm{max}$"]
+    for idx, ax in enumerate(ax_arr[:, 0]):
+        ax.set_ylabel(
+            pre_labs[idx] + "\n\n" + ax.get_ylabel(), fontsize=24, labelpad=10
+        )
 
     lgnd.legend_handles[0]._sizes = [60]
     lgnd.legend_handles[1]._sizes = [60]
