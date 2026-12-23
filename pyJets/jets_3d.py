@@ -6079,6 +6079,16 @@ def fig4():
             alpha=alpha1,
             rasterized=True,
         )
+        ax_pre[0].scatter(
+            x[::plot_every][mask] / r_e,
+            y[::plot_every][mask] / r_e,
+            marker=".",
+            color=CB_color_cycle[idx],
+            zorder=3,
+            s=1,
+            alpha=alpha1,
+            rasterized=True,
+        )
         # ax_list[2].scatter(
         #     vx[::plot_every][mask] / 1e3,
         #     vy[::plot_every][mask] / 1e3,
@@ -6090,6 +6100,15 @@ def fig4():
         #     alpha=0.5,
         # )
         ax_list[0].plot(
+            np.nanmean(x[::plot_every][mask] / r_e),
+            np.nanmean(y[::plot_every][mask] / r_e),
+            "o",
+            color=CB_color_cycle[idx],
+            label="G{}".format(idx + 1),
+            markeredgecolor="black",
+            zorder=5,
+        )
+        ax_pre[0].plot(
             np.nanmean(x[::plot_every][mask] / r_e),
             np.nanmean(y[::plot_every][mask] / r_e),
             "o",
@@ -6192,6 +6211,16 @@ def fig4():
             alpha=alpha1,
             rasterized=True,
         )
+        ax_pre[1].scatter(
+            x[::plot_every][mask] / r_e,
+            z[::plot_every][mask] / r_e,
+            marker=".",
+            color=CB_color_cycle[idx],
+            zorder=3,
+            s=1,
+            alpha=alpha1,
+            rasterized=True,
+        )
         # ax_list[3].scatter(
         #     vx[::plot_every][mask] / 1e3,
         #     vz[::plot_every][mask] / 1e3,
@@ -6203,6 +6232,15 @@ def fig4():
         #     alpha=0.5,
         # )
         ax_list[1].plot(
+            np.nanmean(x[::plot_every][mask] / r_e),
+            np.nanmean(z[::plot_every][mask] / r_e),
+            "o",
+            color=CB_color_cycle[idx],
+            label="G{}".format(idx + 1),
+            markeredgecolor="black",
+            zorder=5,
+        )
+        ax_pre[1].plot(
             np.nanmean(x[::plot_every][mask] / r_e),
             np.nanmean(z[::plot_every][mask] / r_e),
             "o",
