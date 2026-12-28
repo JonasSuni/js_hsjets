@@ -2567,8 +2567,8 @@ def generate_cmap_plots(cmap_axes, vobj, x0, y0, z0, limitedsize):
     z_arr = np.ones_like(y_arr) * z0
     x_arr = polyval_bs_at_time(fnr, y_arr, z_arr, ms=True)
     ms_x_of_y = interpolator_ms(y_arr, np.ones_like(z_arr) * z0)
-    cmap_axes[0].plot(ms_x_of_y, y_arr, linewidth=lw, color="k")
-    cmap_axes[0].plot(x_arr, y_arr, linewidth=lw, color="red")
+    cmap_axes[0].plot(ms_x_of_y, y_arr, linewidth=lw, color="red")
+    cmap_axes[0].plot(x_arr, y_arr, linewidth=lw, color="black")
 
     pt.plot.plot_colormap3dslice(
         axes=cmap_axes[1],
@@ -2600,8 +2600,8 @@ def generate_cmap_plots(cmap_axes, vobj, x0, y0, z0, limitedsize):
     y_arr = np.ones_like(z_arr) * y0
     x_arr = polyval_bs_at_time(fnr, y_arr, z_arr, ms=True)
     ms_x_of_z = interpolator_ms(np.ones_like(y_arr) * y0, z_arr)
-    cmap_axes[1].plot(ms_x_of_z, z_arr, linewidth=lw, color="k")
-    cmap_axes[1].plot(x_arr, z_arr, linewidth=lw, color="red")
+    cmap_axes[1].plot(ms_x_of_z, z_arr, linewidth=lw, color="red")
+    cmap_axes[1].plot(x_arr, z_arr, linewidth=lw, color="black")
 
     pt.plot.plot_colormap3dslice(
         axes=cmap_axes[2],
@@ -2636,8 +2636,8 @@ def generate_cmap_plots(cmap_axes, vobj, x0, y0, z0, limitedsize):
     ymesh, zmesh = np.meshgrid(y_arr, z_arr)
     xmesh = polyval_bs_at_time(fnr, ymesh, zmesh, ms=True)
     xmesh_raw = interpolator_ms(ymesh, zmesh)
-    cmap_axes[2].contour(ymesh, zmesh, xmesh_raw, [x0], linewidths=[lw], colors=["k"])
-    cmap_axes[2].contour(ymesh, zmesh, xmesh, [x0], linewidths=[lw], colors=["red"])
+    cmap_axes[2].contour(ymesh, zmesh, xmesh_raw, [x0], linewidths=[lw], colors=["red"])
+    cmap_axes[2].contour(ymesh, zmesh, xmesh, [x0], linewidths=[lw], colors=["black"])
 
 
 def generate_ts_plot(ts_axes, ts_data, ci, coords, t0, t1):
@@ -6065,14 +6065,14 @@ def fig4():
     ax_list[0].plot(ms_x_of_y, y_arr, color="red", zorder=6)
     ax_list[0].plot(ms_x_of_y_fit, y_arr, color="k", zorder=5)
 
-    ax_list[0].plot(mp_x_of_y, y_arr, color="red", zorder=6)
-    ax_list[0].plot(mp_x_of_y_fit, y_arr, color="k", zorder=5)
+    # ax_list[0].plot(mp_x_of_y, y_arr, color="red", zorder=6)
+    # ax_list[0].plot(mp_x_of_y_fit, y_arr, color="k", zorder=5)
 
     ax_pre[0].plot(ms_x_of_y_pre, y_arr, color="red", zorder=6)
     ax_pre[0].plot(ms_x_of_y_fit_pre, y_arr, color="k", zorder=5)
 
-    ax_pre[0].plot(mp_x_of_y_pre, y_arr, color="red", zorder=6)
-    ax_pre[0].plot(mp_x_of_y_fit_pre, y_arr, color="k", zorder=5)
+    # ax_pre[0].plot(mp_x_of_y_pre, y_arr, color="red", zorder=6)
+    # ax_pre[0].plot(mp_x_of_y_fit_pre, y_arr, color="k", zorder=5)
 
     for idx in range(gmm):
         mask = latent_plot == idx
@@ -6151,14 +6151,14 @@ def fig4():
     ax_list[1].plot(ms_x_of_z, z_arr, color="red", zorder=6)
     ax_list[1].plot(ms_x_of_z_fit, z_arr, color="k", zorder=5)
 
-    ax_list[1].plot(mp_x_of_z, z_arr, color="red", zorder=6)
-    ax_list[1].plot(mp_x_of_z_fit, z_arr, color="k", zorder=5)
+    # ax_list[1].plot(mp_x_of_z, z_arr, color="red", zorder=6)
+    # ax_list[1].plot(mp_x_of_z_fit, z_arr, color="k", zorder=5)
 
     ax_pre[1].plot(ms_x_of_z_pre, z_arr, color="red", zorder=6)
     ax_pre[1].plot(ms_x_of_z_fit_pre, z_arr, color="k", zorder=5)
 
-    ax_pre[1].plot(mp_x_of_z_pre, z_arr, color="red", zorder=6)
-    ax_pre[1].plot(mp_x_of_z_fit_pre, z_arr, color="k", zorder=5)
+    # ax_pre[1].plot(mp_x_of_z_pre, z_arr, color="red", zorder=6)
+    # ax_pre[1].plot(mp_x_of_z_fit_pre, z_arr, color="k", zorder=5)
 
     pt.plot.plot_colormap3dslice(
         filename=bulkpath + "bulk1.{}.vlsv".format(str(fnr).zfill(7)),
