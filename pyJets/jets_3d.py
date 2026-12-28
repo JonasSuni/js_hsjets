@@ -5849,6 +5849,10 @@ def fig3():
         ax.set_ylabel(
             times_list[idx] + "\n\n" + ax.get_ylabel(), fontsize=24, labelpad=10
         )
+    for ax in ax_arr[:, 1:].flatten():
+        ax.set_ylabel(ax.get_ylabel(), fontsize=24, labelpad=10)
+    for ax in ax_arr[-1, :]:
+        ax.set_xlabel(ax.get_xlabel(), fontsize=24, labelpad=10)
 
     h, l = ax_list[0].get_legend_handles_labels()
     ax_list[0].legend(handles=h, labels=["G1", "G2", l[2], l[3]], fontsize=16, ncols=2)
